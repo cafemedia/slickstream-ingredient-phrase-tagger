@@ -1,14 +1,11 @@
-#!/usr/bin/env python
-import sys
+#!/usr/bin/env python3
 
 from setuptools import setup, find_packages
 
 import ingredient_phrase_tagger
 
 
-requires, extra = ['Unidecode==0.04.14', 'pandas==0.17.1'], {}
-if sys.version_info >= (3,):
-    extra['use_2to3'] = True
+requires = ['Unidecode==1.4.0', 'pandas==3.0.3']
 
 setup(
     name='ingredient_phrase_tagger',
@@ -18,7 +15,7 @@ setup(
     author_email='',
     license='Apache 2.0',
     install_requires=requires,
+    python_requires='>=3.11',
     packages=find_packages(),
     package_dir={'ingredient_phrase_tagger': 'ingredient_phrase_tagger'},
-    **extra
 )

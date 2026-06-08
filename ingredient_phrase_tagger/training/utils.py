@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 import re
 import string
 import sys
@@ -29,7 +29,7 @@ def tokenize(s):
         s = s.replace(unit + "/", unit + " ")
         s = s.replace(unit + "s/", unit + "s ")
 
-    return filter(None, re.split(r"([,\(\)])?\s*", clumpFractions(s)))
+    return [token for token in re.split(r"\s+|([,()])", clumpFractions(s)) if token]
 
 
 def joinLine(columns):
@@ -175,7 +175,7 @@ def insideParenthesis(token, tokens):
         return True
     else:
         line = " ".join(tokens)
-        return re.match(r".*\(.*" + re.escape(token) + ".*\).*", line) is not None
+        return re.match(r".*\(.*" + re.escape(token) + r".*\).*", line) is not None
 
 
 def displayIngredient(ingredient):
@@ -204,7 +204,7 @@ def smartJoin(words):
     input = " ".join(words)
 
     # trim final comma
-    input = re.sub("\,?\s+$", "", input)
+    input = re.sub(r",?\s+$", "", input)
 
     # replace " , " with ", "
     input = input.replace(" , ", ", ")
@@ -273,7 +273,7 @@ def import_data(lines):
 
             # turn B-NAME/123 back into "name"
             tag, confidence = re.split(r"/", columns[-1], 1)
-            tag = re.sub("^[BI]\-", "", tag).lower()
+            tag = re.sub(r"^[BI]-", "", tag).lower()
 
             # ---- DISPLAY ----
             # build a structure which groups each token by its tag, so we can
@@ -312,7 +312,7 @@ def import_data(lines):
 
     # reassemble the output into a list of dicts.
     output = [
-        dict([(k, smartJoin(tokens)) for k, tokens in ingredient.iteritems()])
+        dict([(k, smartJoin(tokens)) for k, tokens in ingredient.items()])
         for ingredient in data
         if len(ingredient)
     ]

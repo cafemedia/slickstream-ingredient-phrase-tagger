@@ -1,10 +1,13 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 from __future__ import print_function
 
+import os
 import sys
 import json
 
-from ingredient_phrase_tagger import utils
+sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
+
+from ingredient_phrase_tagger import kdutils as utils
 
 if len(sys.argv) < 2:
     sys.stderr.write("Usage: make-data.py FILENAME")

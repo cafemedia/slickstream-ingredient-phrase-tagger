@@ -36,10 +36,12 @@ examples using the [CRF++][crfpp] library.
 
 ## Development
 
-On OSX:
+On OSX with Python 3.11+:
 
     brew install crf++
-    python setup.py install
+    python3 -m venv .venv
+    . .venv/bin/activate
+    python -m pip install -e .
 
 
 ## Quick Start
@@ -135,19 +137,24 @@ Next, we pass this file to `crf_learn`, to generate a model file:
 
 ### Testing
 
-To use the model to tag your own arbitrary ingredient lines (stored here in
-`input.txt`), you must first convert it into the CRF++ format, then run against
-the model file which we generated above. We provide another helper script to do
-this:
+To use the committed Slickstream production model to tag your own arbitrary
+ingredient lines (stored here in `input.txt`), run:
 
-    python bin/parse-ingredients.py input.txt > results.txt
+    python3 parse.py < input.txt
 
-The output is also in CRF++ format, which isn't terribly helpful to us. To
-convert it into JSON:
+This returns JSON directly. The production model is `ingr-model4.crfmodel`, and
+it predicts ingredient names only. Its output uses `name` and `other` fields,
+rather than the original NYT model's full quantity/unit/name/comment tag set.
 
-    python bin/convert-to-json.py results.txt > results.json
+If you need the intermediate CRF++ output, use the two-step helper flow:
 
-See the top of this README for an example of the expected output.
+    python3 bin/parse-ingredients.py input.txt > results.txt
+
+Then convert the CRF++ output into JSON:
+
+    python3 bin/convert-to-json.py results.txt > results.json
+
+See the top of this README for an example of the original NYT tag output.
 
 
 ## Authors

@@ -21,5 +21,5 @@ ruby visualize.rb tmp/test4_output > tmp/output4.html || exit 1
 
 echo "evaluating..."
 FN=log/`date +%s`.txt
-python bin/evaluate.py tmp/test4_output > $FN || exit 1
+python3 bin/evaluate.py tmp/test4_output > $FN || exit 1
 cat $FN
