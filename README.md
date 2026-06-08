@@ -54,6 +54,49 @@ You can edit this script to specify the size of your training and testing set.
 The default is 20k training examples and 2k test examples.
 
 
+## Slickstream Production Model
+
+This fork also contains the Slickstream ingredient-name model used by
+`slickstream-services`. The active production artifact is
+`ingr-model4.crfmodel`; it is copied byte-for-byte into
+`slickstream-services/packages/ingredient-processor/ingr-model4.crfmodel`, where
+the ingredient processor runs it with `crf_test`.
+
+The production model was trained from the committed `ingr-model4-gen.csv` source
+data via `kd-roundtrip.sh`:
+
+    TRAIN_OFFSET=0
+    COUNT_TRAIN=72000
+    TEST_OFFSET=72000
+    COUNT_TEST=10000
+
+    bin/generate_data --data-path=ingr-model4-gen.csv --count=$COUNT_TRAIN --offset=$TRAIN_OFFSET > tmp/train4_file
+    bin/generate_data --data-path=ingr-model4-gen.csv --count=$COUNT_TEST --offset=$TEST_OFFSET > tmp/test4_file
+    crf_learn -c 1 template_file tmp/train4_file ingr-model4.crfmodel
+
+`ingr-model4-gen.csv` is not CRF-ready output. It is the curated source CSV fed
+to `bin/generate_data`. It contains only `index`, `input`, and `name`, which
+intentionally limits the generated labels to:
+
+    B-NAME
+    I-NAME
+    OTHER
+
+This is why `ingr-model4.crfmodel` predicts ingredient names only, rather than
+the original NYT model's quantity, unit, name, and comment tags.
+
+The `ingr-model4-gen.csv` file itself appears to be a curated training set, not
+the direct output of a checked-in script. Its row indexes are synthetic and
+sequential. Most rows are derived from the NYT snapshot, some rows are cleaned
+variants with parentheticals or notes removed, and many rows have corrected
+`name` values. The exact one-off process that produced this CSV is not preserved
+in this repository. A classic archaeology problem, except the pottery is CSV.
+
+Only models 2, 3, and 4 are present in this repository and in the corresponding
+`slickstream-services` history. There is no known `ingr-model5` artifact, branch,
+or tag.
+
+
 ## Usage
 
 ### Training
