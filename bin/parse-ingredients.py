@@ -1,24 +1,27 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 from __future__ import print_function
 
-import sys
 import os
+import sys
 import tempfile
+import subprocess
 
-from ingredient_phrase_tagger.training import utils
+sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
+
+from ingredient_phrase_tagger import kdutils
 
 
 if len(sys.argv) < 2:
     sys.stderr.write('Usage: parse-ingredients.py FILENAME')
     sys.exit(1)
 
-FILENAME = str(sys.argv[1])
-_, tmpFile = tempfile.mkstemp()
+filename = str(sys.argv[1])
+tmpfd, tmpFile = tempfile.mkstemp()
+try:
+    with open(filename) as infile, os.fdopen(tmpfd, 'w') as outfile:
+        outfile.write(kdutils.export_data(infile.readlines()))
 
-with open(FILENAME) as infile, open(tmpFile, 'w') as outfile:
-    outfile.write(utils.export_data(infile.readlines()))
-
-tmpFilePath = "../tmp/ingr-model2.crfmodel"
-modelFilename = os.path.join(os.path.dirname(__file__), tmpFilePath)
-os.system("crf_test -v 1 -m %s %s" % (modelFilename, tmpFile))
-os.system("rm %s" % tmpFile)
+    modelFilename = os.path.join(os.path.dirname(__file__), "../ingr-model4.crfmodel")
+    subprocess.check_call(["crf_test", "-v", "1", "-m", modelFilename, tmpFile])
+finally:
+    os.unlink(tmpFile)

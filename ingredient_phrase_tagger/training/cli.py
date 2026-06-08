@@ -1,9 +1,10 @@
+#!/usr/bin/env python3
 import re
 import decimal
 import optparse
 import pandas as pd
 
-import utils
+from . import utils
 
 
 class Cli(object):
@@ -32,19 +33,19 @@ class Cli(object):
                 # extract the display name
                 display_input = utils.cleanUnicodeFractions(row["input"])
                 tokens = utils.tokenize(display_input)
-                del(row["input"])
+                row = row.drop(labels=["input"])
 
                 rowData = self.addPrefixes([(t, self.matchUp(t, row)) for t in tokens])
 
                 for i, (token, tags) in enumerate(rowData):
                     features = utils.getFeatures(token, i+1, tokens)
-                    print utils.joinLine([token] + features + [self.bestTag(tags)])
+                    print(utils.joinLine([token] + features + [self.bestTag(tags)]))
 
             # ToDo: deal with this
             except UnicodeDecodeError:
                 pass
 
-            print
+            print()
 
     def parseNumbers(self, s):
         """
@@ -54,7 +55,7 @@ class Cli(object):
         """
         ss = utils.unclump(s)
 
-        m3 = re.match('^\d+$', ss)
+        m3 = re.match(r'^\d+$', ss)
         if m3 is not None:
             return decimal.Decimal(round(float(ss), 2))
 
@@ -91,8 +92,8 @@ class Cli(object):
         token = utils.normalizeToken(token)
         decimalToken = self.parseNumbers(token)
 
-        for key, val in ingredientRow.iteritems():
-            if isinstance(val, basestring):
+        for key, val in ingredientRow.items():
+            if isinstance(val, str):
 
                 for n, vt in enumerate(utils.tokenize(val)):
                     if utils.normalizeToken(vt) == token:
