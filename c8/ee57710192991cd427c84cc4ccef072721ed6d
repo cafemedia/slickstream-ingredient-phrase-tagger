@@ -1,0 +1,19 @@
+README.md
+  s_3e33df52e8b959::t_65950677e17784 57-99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.3",
+  "base_commit_sha": "c8ee57710192991cd427c84cc4ccef072721ed6d",
+  "prompts": {},
+  "sessions": {
+    "s_3e33df52e8b959": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019ea7dd-9922-74a3-b80d-2ffe1074b0e8",
+        "model": "gpt-5.5"
+      },
+      "human_author": "Evan Rosebrook <erosebrook@raptive.com>"
+    }
+  }
+}
