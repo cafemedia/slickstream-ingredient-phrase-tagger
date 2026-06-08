@@ -1,0 +1,63 @@
+kd-roundtrip.sh
+  s_914b31357e1420::t_8c3b28c51df08f 24
+bin/evaluate.py
+  s_914b31357e1420::t_8c3b28c51df08f 1,47-57
+bin/bootstrap
+  s_914b31357e1420::t_ccf14a5a027e35 2,4-8,12-18
+roundtrip.sh
+  s_914b31357e1420::t_8c3b28c51df08f 22
+README.md
+  s_914b31357e1420::t_52f4beced66c2c 42-44,140-141,143,145-147,149,153,157
+  s_914b31357e1420::t_28f449bb7e726f 39,151,155
+ingredient_phrase_tagger/kdutils.py
+  s_914b31357e1420::t_9eadf5d6a1f345 32
+  s_914b31357e1420::t_8c3b28c51df08f 1,318
+  s_914b31357e1420::t_80a001aa7cf500 178,207,276
+bin/parse-ingredients.py
+  s_914b31357e1420::t_bed98e863323ab 7,11,18-22,24-27
+  s_914b31357e1420::t_8c3b28c51df08f 1
+  s_914b31357e1420::t_882620aa240a1d 5,9
+.gitignore
+  s_914b31357e1420::t_169b82bc0d3708 2-4
+bin/convert-to-json.py
+  s_914b31357e1420::t_8c3b28c51df08f 1
+  s_914b31357e1420::t_9eadf5d6a1f345 10
+  s_914b31357e1420::t_882620aa240a1d 4,8
+bin/generate_data
+  s_914b31357e1420::t_882620aa240a1d 2,5
+  s_914b31357e1420::t_8c3b28c51df08f 1
+convert-to-json.py
+  s_914b31357e1420::t_8c3b28c51df08f 1
+ingredient_phrase_tagger/training/cli.py
+  s_914b31357e1420::t_8c3b28c51df08f 1,7,36,42,48,95-96
+  s_914b31357e1420::t_80a001aa7cf500 58
+requirements.txt
+  s_914b31357e1420::t_8c3b28c51df08f 1-2
+parse.py
+  s_914b31357e1420::t_3cbd0b8af484a5 21
+  s_914b31357e1420::t_8c3b28c51df08f 1
+  s_914b31357e1420::t_bed98e863323ab 7,12-14,16-20,22-23
+setup.py
+  s_914b31357e1420::t_999076ce7fdb0e 18
+  s_914b31357e1420::t_8c3b28c51df08f 1,8
+ingredient_phrase_tagger/training/utils.py
+  s_914b31357e1420::t_9eadf5d6a1f345 32
+  s_914b31357e1420::t_80a001aa7cf500 178,207,276
+  s_914b31357e1420::t_8c3b28c51df08f 1,315
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.3",
+  "base_commit_sha": "27067cddef2d93dc6207fe069017df1401f1164f",
+  "prompts": {},
+  "sessions": {
+    "s_914b31357e1420": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019ea8eb-e442-79b0-9f59-6ed1b9269ee6",
+        "model": "gpt-5.5"
+      },
+      "human_author": "Evan Rosebrook <erosebrook@raptive.com>"
+    }
+  }
+}
